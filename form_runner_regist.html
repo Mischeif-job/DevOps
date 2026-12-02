@@ -1,48 +1,96 @@
-<!DOCTYPE html> 
-<html> 
-<head> 
-    <meta charset="UTF-8"> 
-    <title>ฟอร์มสมัครงานวิ ่ง</title> 
-</head> 
-<body> 
- <div>  
-    <h1>ฟอร์มใบสมัครงานวิ ่ง Singburi Mini Marathon</h1> 
-    <form action="register_run.php" method="post"> 
-         
-        <label>ชื่อ-นามสกุล:</label> 
-        <input class="tx" type="text" name="fullname" placeholder="กรอกชื่อ
-นามสกุล" required><br><br> 
- 
-        <label>อายุ:</label> 
-        <input type="number" name="age" min="10" max="100" required> ปี
-<br><br> 
-        <label>เพศ:</label> 
-        <input type="radio" name="gender" value="male"> ชาย 
-        <input type="radio" name="gender" value="female"> หญิง<br><br> 
- 
-        <label>หมายเลขโทรศัพท์:</label> 
-        <input type="tel" name="phone" placeholder="เช่น 0812345678" 
-required><br><br> 
-        <label>อีเมล:</label> 
-        <input type="email" name="email" 
-placeholder="example@email.com"><br><br> 
-        <label>ประเภทการวิ ่ง:</label> 
-        <select name="distance" required> 
-            <option value="">-- กรุณาเลือก --</option> 
-            <option value="3km">ระยะทาง 3 กิโลเมตร</option> 
-            <option value="5km">ระยะทาง 5 กิโลเมตร</option> 
-        </select><br><br>
-        <label>ขนาดเสื ้อ:</label> 
-<select name="size" required> 
-<option value="">-- เลือกขนาดเสื ้อ --</option> 
-<option value="S">S</option> 
-<option value="M">M</option> 
-<option value="L">L</option> 
-<option value="XL">XL</option> 
-</select><br><br> 
-<button type="submit">ส่งใบสมัคร</button> 
-<button type="reset">ยกเลิก</button> 
-</form> 
-</div>   
-</body> 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฟอร์มสมัครงานวิ่ง - Singburi Mini Marathon</title>
+    
+    <!-- โหลดฟอนต์ Kanit จาก Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- เรียกใช้งานไฟล์ CSS ที่แยกไว้ -->
+    <link rel="stylesheet" href="TheMischiefstyles.css">
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header-section">
+        <span class="badge">OFFICIAL REGISTRATION</span>
+        <h1>Singburi Mini Marathon</h1>
+    </div>
+
+    <form action="register_run.php" method="post">
+        
+        <div class="form-group">
+            <label class="field-label" for="fullname">ชื่อ-นามสกุล</label>
+            <input type="text" id="fullname" name="fullname" placeholder="กรอกชื่อ-นามสกุลของคุณ" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="field-label" for="age">อายุ</label>
+                <div class="input-with-unit">
+                    <input type="number" id="age" name="age" min="10" max="100" placeholder="25" required>
+                    <span>ปี</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="field-label">เพศ</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="gender" value="male" required>
+                        <div class="radio-tile">ชาย</div>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="gender" value="female">
+                        <div class="radio-tile">หญิง</div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="field-label" for="phone">หมายเลขโทรศัพท์</label>
+                <input type="tel" id="phone" name="phone" placeholder="0812345678" required>
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="email">อีเมล</label>
+                <input type="email" id="email" name="email" placeholder="example@email.com">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="field-label" for="distance">ประเภทการวิ่ง</label>
+                <select id="distance" name="distance" required>
+                    <option value="">-- กรุณาเลือก --</option>
+                    <option value="3km">ระยะทาง 3 กิโลเมตร (Fun Run)</option>
+                    <option value="5km">ระยะทาง 5 กิโลเมตร (Mini Marathon)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="size">ขนาดเสื้อ</label>
+                <select id="size" name="size" required>
+                    <option value="">-- เลือกขนาดเสื้อ --</option>
+                    <option value="S">S (รอบอก 36")</option>
+                    <option value="M">M (รอบอก 38")</option>
+                    <option value="L">L (รอบอก 40")</option>
+                    <option value="XL">XL (รอบอก 42")</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button type="submit">ยืนยันส่งใบสมัคร</button>
+            <button type="reset">ล้างข้อมูล</button>
+        </div>
+
+    </form>
+</div>
+
+</body>
 </html>
